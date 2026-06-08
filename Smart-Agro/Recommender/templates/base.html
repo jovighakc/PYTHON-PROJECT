@@ -1,0 +1,253 @@
+{% load static %}
+{% load django_bootstrap5 %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Agro System{% endblock %}</title>
+    {% bootstrap_css %}
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #00b09b;
+            --dark-green: #96c93d;
+            --light-bg: #f4fdf6;
+            --accent-color: #f1c40f;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-dark: #1e3a29;
+            --text-muted: #5e7a68;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(145,100%,79%,0.4) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(88,100%,77%,0.4) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(145,100%,79%,0.4) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(88,100%,77%,0.4) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-green), var(--dark-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-dark) !important;
+            margin: 0 8px;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-green) !important;
+            background: rgba(0, 176, 155, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-green), var(--dark-green));
+            border: none;
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0, 176, 155, 0.3);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 176, 155, 0.4);
+            background: linear-gradient(45deg, var(--dark-green), var(--primary-green));
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 176, 155, 0.1);
+        }
+
+        .glass-morphism {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.7));
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+            padding: 120px 0;
+            position: relative;
+            color: white;
+            overflow: hidden;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
+            box-shadow: 0 20px 40px rgba(0, 176, 155, 0.2);
+            margin-bottom: 3rem;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080&q=80") center/cover no-repeat;
+            opacity: 0.15;
+            mix-blend-mode: multiply;
+        }
+
+        .footer {
+            background: linear-gradient(to right, #1e3a29, #2d543e);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: auto;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+
+        /* Form Customizations */
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 2px solid #e1ebe5;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.25rem rgba(0, 176, 155, 0.25);
+            background-color: #fff;
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Crop Image Reveal Animation */
+        .crop-reveal {
+            animation: zoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .table {
+            --bs-table-bg: transparent;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <i class="fas fa-leaf me-2"></i>Smart Agro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}"><i class="fas fa-home me-1 text-success"></i> Home</a></li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'predict' %}"><i class="fas fa-seedling me-1 text-success"></i> Predict Crop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'history' %}"><i class="fas fa-history me-1 text-success"></i> My History</a></li>
+                        {% if user.is_superuser %}
+                            <li class="nav-item"><a class="nav-link text-danger" href="{% url 'admin_dashboard' %}"><i class="fas fa-user-shield me-1"></i> Admin Dashboard</a></li>
+                        {% endif %}
+                        <li class="nav-item dropdown ms-lg-3">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                {% if user.profile_image %}
+                                    <img src="{{ user.profile_image.url }}" class="rounded-circle me-2" style="width: 35px; height: 35px; object-fit: cover;">
+                                {% else %}
+                                    <i class="fas fa-user-circle fs-4 me-2 text-secondary"></i>
+                                {% endif %}
+                                {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                <li><a class="dropdown-item" href="{% url 'password_change' %}"><i class="fas fa-key me-2 text-muted"></i> Change Password</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{% url 'logout' %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item text-danger"><i class="fas fa-sign-out-alt me-2"></i> Logout</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}"><i class="fas fa-sign-in-alt me-1 text-success"></i> Login</a></li>
+                        <li class="nav-item ms-lg-2"><a class="btn btn-primary" href="{% url 'signup' %}"><i class="fas fa-user-plus me-1"></i> Get Started</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show border-0 shadow-sm" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer class="footer">
+        <div class="container text-center">
+            <h3>Smart Agro System</h3>
+            <p class="text-muted">Empowering agriculture with Machine Learning</p>
+            <div class="mt-4">
+                <small>&copy; 2026 Smart Agro. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    {% bootstrap_javascript %}
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

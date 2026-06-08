@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<header class="hero-section text-center animate__animated animate__fadeIn">
+    <div class="container py-5">
+        <h1 class="display-3 fw-bolder mb-4 animate__animated animate__fadeInUp animate__delay-1s" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+            Empowering Farmers with <br><span class="text-warning">Smart Data</span>
+        </h1>
+        <p class="lead mb-5 px-md-5 fw-light animate__animated animate__fadeInUp animate__delay-2s" style="font-size: 1.25rem;">
+        <div class="d-flex justify-content-center gap-3 animate__animated animate__fadeInUp animate__delay-3s">
+            {% if user.is_authenticated %}
+                <a href="{% url 'predict' %}" class="btn btn-warning btn-lg px-5 shadow fw-bold text-dark rounded-pill">Predict Now</a>
+                <a href="{% url 'history' %}" class="btn btn-outline-light btn-lg px-5 shadow fw-bold rounded-pill">View History</a>
+            {% else %}
+                <a href="{% url 'signup' %}" class="btn btn-warning btn-lg px-5 shadow fw-bold text-dark rounded-pill">Get Started</a>
+                <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-5 shadow fw-bold rounded-pill">Login</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<section class="container my-5 py-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6 animate__animated animate__fadeInLeft hover-effect">
+            <h2 class="display-5 fw-bold mb-4" style="color: var(--primary-green);">Why Smart Agro?</h2>
+            <p class="text-muted fs-5 mb-4">Our system analyzes multiple environmental factors to ensure the highest yield and sustainable farming practices.</p>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success-subtle p-3 rounded-circle me-3">
+                            <i class="fas fa-microscope text-success fs-4"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold">AI Driven</h5>
+                    </div>
+                    <p class="small text-muted">Advanced Random Forest model for high accuracy predictions.</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-warning-subtle p-3 rounded-circle me-3">
+                            <i class="fas fa-history text-warning fs-4"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold">Instant Results</h5>
+                    </div>
+                    <p class="small text-muted">Get recommendations in seconds after inputting your data.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 animate__animated animate__fadeInRight animate__delay-1s">
+            <div class="card p-4 rounded-4 shadow-lg border border-light glass-morphism">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-primary p-2 rounded-circle me-3">
+                        <i class="fas fa-info-circle text-white"></i>
+                    </div>
+                    <h4 class="mb-0 fw-bold">How it Works</h4>
+                </div>
+                <ul class="list-unstyled">
+                    <li class="mb-3 d-flex align-items-start">
+                        <span class="badge bg-success rounded-circle me-3 p-2">1</span>
+                        <div>
+                            <h6 class="fw-bold mb-1">Soil Analysis</h6>
+                            <p class="small text-muted mb-0">Input N, P, K levels and soil pH values.</p>
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-start">
+                        <span class="badge bg-success rounded-circle me-3 p-2">2</span>
+                        <div>
+                            <h6 class="fw-bold mb-1">Climate Data</h6>
+                            <p class="small text-muted mb-0">Input temperature, humidity, and rainfall.</p>
+                        </div>
+                    </li>
+                    <li class="mb-0 d-flex align-items-start">
+                        <span class="badge bg-success rounded-circle me-3 p-2">3</span>
+                        <div>
+                            <h6 class="fw-bold mb-1">Smart Decision</h6>
+                            <p class="small text-muted mb-0">AI predicts the most suitable crop for your land.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5 pb-5 text-center fade-in">
+    <h2 class="display-6 fw-bold mb-5" style="color: var(--text-dark);">Farming for the Future</h2>
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-5 animate__animated animate__zoomIn">
+            <div class="card overflow-hidden rounded-4 border-0 shadow-lg">
+                <img src="{% static 'images/home_tractor.png' %}" class="card-img-top" alt="Farm Tractor" style="transition: transform 0.5s; height: 300px; object-fit: cover;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div class="card-body bg-white border-top">
+                    <h5 class="fw-bold text-success mb-0"><i class="fas fa-tractor me-2"></i> Modern Equipment Integration</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 animate__animated animate__zoomIn animate__delay-1s">
+            <div class="card overflow-hidden rounded-4 border-0 shadow-lg">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080&q=80" class="card-img-top" alt="Maize Crop" style="transition: transform 0.5s; height: 300px; object-fit: cover;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div class="card-body bg-white border-top">
+                    <h5 class="fw-bold text-warning mb-0"><i class="fas fa-seedling me-2"></i> High Yield Maize & More</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

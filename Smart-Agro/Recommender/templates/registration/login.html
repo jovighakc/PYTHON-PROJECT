@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% load static %}
+
+{% block title %}Login - Smart Agro{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate__animated animate__fadeIn">
+    <div class="row g-0 rounded-5 shadow-lg overflow-hidden glass-morphism">
+        <!-- Image Side -->
+        <div class="col-md-6 d-none d-md-block"
+            style="background: url('{% static 'images/login_bg.png' %}') center/cover no-repeat; min-height: 600px;">
+        </div>
+        <!-- Form Side -->
+        <div class="col-md-6 p-5 d-flex flex-column justify-content-center bg-white" style="opacity: 0.95;">
+            <div class="text-center mb-4">
+                <div class="d-inline-block bg-success bg-opacity-10 p-3 rounded-circle mb-3">
+                    <i class="fas fa-user-circle text-success fs-1"></i>
+                </div>
+                <h2 class="fw-bold text-success">Welcome Back</h2>
+                <p class="text-muted">Login to access your agricultural dashboard</p>
+            </div>
+            <form method="post" class="px-md-4">
+                {% csrf_token %}
+                {% bootstrap_form form %}
+                <div class="d-flex justify-content-end mb-3 mt-1">
+                    <a href="{% url 'password_reset' %}" class="text-success small fw-bold text-decoration-none">Forgot
+                        Password?</a>
+                </div>
+                <div class="d-grid gap-2 mt-2">
+                    <button type="submit" class="btn btn-primary btn-lg fw-bold py-3 text-uppercase shadow-sm">
+                        <i class="fas fa-sign-in-alt me-2"></i> Login to Account
+                    </button>
+                </div>
+            </form>
+            <div class="mt-4 text-center">
+                <p class="text-muted small">Don't have an account? <a href="{% url 'signup' %}"
+                        class="text-success fw-bold text-decoration-none border-bottom border-success">Sign up here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

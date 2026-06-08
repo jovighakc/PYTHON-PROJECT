@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}My Prediction History - Smart Agro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-lg-12 animate__animated animate__fadeIn">
+        <div class="card p-0 shadow-lg border-0 rounded-4 overflow-hidden glass-morphism">
+            <!-- Hero Image Header -->
+            <div style="background: url('https://images.unsplash.com/photo-1557234195-bd9f290f0e4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=480&q=80') center/cover no-repeat; height: 200px; position: relative;">
+                <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(to right, rgba(0,176,155,0.8), transparent);"></div>
+                <div class="d-flex align-items-center h-100 px-5 position-relative z-index-10">
+                    <h1 class="text-white fw-bold mb-0" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.5);"><i class="fas fa-history me-3"></i> My Prediction History</h1>
+                </div>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                    <h4 class="fw-bold text-success mb-0">Record of Soil Analysis</h4>
+                    <a href="{% url 'predict' %}" class="btn btn-primary btn-sm fw-bold px-4 rounded-pill shadow-sm"><i class="fas fa-plus me-1"></i> New Prediction</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light text-muted">
+                            <tr>
+                                <th>#</th>
+                                <th>Date</th>
+                                <th>N-P-K</th>
+                                <th>Temp (°C)</th>
+                                <th>Humidity (%)</th>
+                                <th>pH</th>
+                                <th>Rainfall (mm)</th>
+                                <th>Predicted Crop</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pred in predictions %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ pred.date|date:"d-m-Y H:i" }}</td>
+                                    <td>{{ pred.N }}-{{ pred.P }}-{{ pred.K }}</td>
+                                    <td>{{ pred.temperature|floatformat:1 }}</td>
+                                    <td>{{ pred.humidity|floatformat:1 }}</td>
+                                    <td>{{ pred.ph|floatformat:1 }}</td>
+                                    <td>{{ pred.rainfall|floatformat:1 }}</td>
+                                    <td><span class="badge bg-success py-2 px-3 fw-bold text-uppercase">{{ pred.predicted_crop }}</span></td>
+                                    <td>
+                                        <form action="{% url 'delete_prediction' pred.pk %}" method="post" onsubmit="return confirm('Delete this record?')">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm btn-outline-danger border-0">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="9" class="text-center py-5 text-muted">No prediction history found. <a href="{% url 'predict' %}">Start now!</a></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

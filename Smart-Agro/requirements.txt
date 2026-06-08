@@ -1,0 +1,7 @@
+django
+pandas
+numpy
+scikit-learn
+django-bootstrap5
+requests
+pillow

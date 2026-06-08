@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Predict Crop - Smart Agro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-10 col-lg-8 animate__animated animate__zoomIn">
+        <div class="card p-0 shadow-lg border-0 rounded-4 glass-morphism overflow-hidden">
+            <!-- Hero Image Header -->
+            <div style="background: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=640&q=80') center/cover no-repeat; height: 250px; position: relative;">
+                <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(to bottom, transparent, rgba(255,255,255,1));"></div>
+            </div>
+            <div class="card-body p-5 pt-0">
+                <div class="text-center mb-5" style="margin-top: -40px; position: relative; z-index: 10;">
+                    <div class="d-inline-block bg-white shadow-sm p-4 rounded-circle mb-3 border border-success border-2">
+                        <i class="fas fa-microchip text-success fs-1"></i>
+                    </div>
+                    <h2 class="fw-bold text-success animate__animated animate__pulse animate__infinite">Precision Soil Analysis</h2>
+                    <p class="text-muted">Enter your farm's environmental metrics to receive an AI-powered crop recommendation.</p>
+                </div>
+                <form method="post" class="needs-validation">
+                    {% csrf_token %}
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <label for="n" class="form-label fw-bold"><i class="fas fa-atom text-info me-2"></i>Nitrogen (N)</label>
+                            <input type="number" step="any" name="n" id="n" class="form-control" placeholder="Ratio in soil" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="p" class="form-label fw-bold"><i class="fas fa-cubes text-danger me-2"></i>Phosphorus (P)</label>
+                            <input type="number" step="any" name="p" id="p" class="form-control" placeholder="Ratio in soil" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="k" class="form-label fw-bold"><i class="fas fa-bolt text-warning me-2"></i>Potassium (K)</label>
+                            <input type="number" step="any" name="k" id="k" class="form-control" placeholder="Ratio in soil" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="temp" class="form-label fw-bold"><i class="fas fa-thermometer-half text-danger me-2"></i>Temperature (°C)</label>
+                            <input type="number" step="any" name="temp" id="temp" class="form-control" placeholder="Degrees Celsius" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="hum" class="form-label fw-bold"><i class="fas fa-tint text-primary me-2"></i>Humidity (%)</label>
+                            <input type="number" step="any" name="hum" id="hum" class="form-control" placeholder="Relative humidity" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="ph" class="form-label fw-bold"><i class="fas fa-vial text-success me-2"></i>Soil pH</label>
+                            <input type="number" step="any" name="ph" id="ph" class="form-control" placeholder="pH value" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="rain" class="form-label fw-bold"><i class="fas fa-cloud-rain text-primary me-2"></i>Rainfall (mm)</label>
+                            <input type="number" step="any" name="rain" id="rain" class="form-control" placeholder="Rainfall in mm" required>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 mt-5">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold py-3 text-uppercase shadow-sm">
+                            <i class="fas fa-magic me-2"></i> Predict Best Crop
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

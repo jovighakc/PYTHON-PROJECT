@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Smart Agro{% endblock %}
+
+{% block content %}
+<!-- Hero Image Header for Admin -->
+<div class="rounded-5 overflow-hidden shadow-lg mb-5 animate__animated animate__fadeIn" style="background: url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=480&q=80') center/cover no-repeat; height: 250px; position: relative;">
+    <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(to right, rgba(0,0,0,0.8), transparent);"></div>
+    <div class="d-flex align-items-center h-100 px-5 position-relative z-index-10">
+        <div>
+            <h1 class="text-white fw-bold mb-2"><i class="fas fa-shield-alt text-warning me-3"></i> Administrator Portal</h1>
+            <p class="text-light mb-0 fs-5 opacity-75">Overview of system metrics and recent activities</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5 animate__animated animate__fadeInUp">
+    <div class="col-md-4">
+        <div class="card p-4 shadow-lg border-0 rounded-4 bg-success text-white">
+            <div class="card-body d-flex align-items-center">
+                <div class="p-3 bg-white bg-opacity-25 rounded-circle me-3">
+                    <i class="fas fa-users fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="text-white bg-opacity-75 mb-1">Total Registered Users (Excl. Admins)</h6>
+                    <div class="d-flex align-items-baseline">
+                        <h2 class="display-5 fw-bold mb-0">{{ total_users }}</h2>
+                        {% if users_today > 0 %}
+                            <span class="ms-2 badge bg-white bg-opacity-25 text-white fw-normal">+{{ users_today }} new today</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 shadow-lg border-0 rounded-4 bg-primary text-white">
+            <div class="card-body d-flex align-items-center">
+                <div class="p-3 bg-white bg-opacity-25 rounded-circle me-3">
+                    <i class="fas fa-chart-line fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="text-white bg-opacity-75 mb-1">Total Predictions Made</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ total_predictions }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 shadow-lg border-0 rounded-4 bg-warning text-dark">
+            <div class="card-body d-flex align-items-center">
+                <div class="p-3 bg-dark bg-opacity-10 rounded-circle me-3">
+                    <i class="fas fa-calendar-day fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="text-dark bg-opacity-75 mb-1">Predictions Made Today</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ predictions_today }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-8">
+        <div class="card p-4 shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="card-body">
+                <h4 class="fw-bold text-success mb-4 border-bottom pb-3">Recent Predictions (View All History)</h4>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th><i class="fas fa-user text-muted mx-1"></i> User</th>
+                                <th><i class="fas fa-clock text-muted mx-1"></i> Date</th>
+                                <th><i class="fas fa-leaf text-muted mx-1"></i> Crop Predicted</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pred in recent_predictions %}
+                                <tr>
+                                    <td class="fw-bold"><i class="fas fa-user-circle text-primary me-2"></i>{{ pred.user.username }}</td>
+                                    <td><i class="far fa-calendar-alt text-muted me-2"></i>{{ pred.date|date:"d-m-Y H:i" }}</td>
+                                    <td><span class="badge bg-success-subtle text-success py-2 px-3 fw-bold text-uppercase border border-success border-opacity-25"><i class="fas fa-seedling me-1"></i>{{ pred.predicted_crop }}</span></td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center py-5 text-muted">No activities yet.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card p-4 shadow-lg border-0 rounded-4 h-100">
+            <div class="card-body">
+                <h4 class="fw-bold text-success mb-4 border-bottom pb-3">Admin Quick Links</h4>
+                <div class="d-grid gap-3">
+                    <a href="{% url 'manage_users' %}" class="btn btn-outline-success btn-lg text-start py-3 fs-6 px-4 d-flex align-items-center justify-content-between">
+                        <span><i class="fas fa-users-cog me-2"></i> Manage Users</span>
+                        <i class="fas fa-chevron-right fs-small"></i>
+                    </a>
+                    <a href="/admin/" class="btn btn-outline-dark btn-lg text-start py-3 fs-6 px-4 d-flex align-items-center justify-content-between">
+                        <span><i class="fas fa-terminal me-2"></i> Advanced Admin Site</span>
+                        <i class="fas fa-chevron-right fs-small"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

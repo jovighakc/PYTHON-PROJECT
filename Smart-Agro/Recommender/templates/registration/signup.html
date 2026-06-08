@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Sign Up - Smart Agro{% endblock %}
+
+{% block content %}
+<div class="container py-5 animate__animated animate__fadeIn">
+    <div class="row g-0 rounded-5 shadow-lg overflow-hidden glass-morphism">
+        <!-- Form Side -->
+        <div class="col-md-7 p-5 d-flex flex-column justify-content-center bg-white" style="opacity: 0.95;">
+            <div class="text-center mb-4">
+                <div class="d-inline-block bg-success bg-opacity-10 p-3 rounded-circle mb-3">
+                    <i class="fas fa-seedling text-success fs-1"></i>
+                </div>
+                <h2 class="fw-bold text-success">Create Account</h2>
+                <p class="text-muted">Start your agricultural journey today</p>
+            </div>
+            <form method="post" enctype="multipart/form-data" class="px-md-4">
+                {% csrf_token %}
+                {% bootstrap_form form %}
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg fw-bold py-3 text-uppercase shadow-sm">
+                        <i class="fas fa-user-plus me-2"></i> Sign Up Now
+                    </button>
+                </div>
+            </form>
+            <div class="mt-4 text-center">
+                <p class="text-muted small">Already have an account? <a href="{% url 'login' %}" class="text-success fw-bold text-decoration-none border-bottom border-success">Login here</a></p>
+            </div>
+        </div>
+        <!-- Image Side -->
+        <div class="col-md-5 d-none d-md-block" style="background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1080&h=1920&q=80') center/cover no-repeat; min-height: 800px;">
+        </div>
+    </div>
+</div>
+{% endblock %}
